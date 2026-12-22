@@ -13,7 +13,7 @@ type Event struct {
 	Location    string 	  `json:"location" binding:"required"`
 	UserId      uint      `json:"userid"`
 	User 		User   	  `gorm:"foreignKey:UserId" json:"-"`
-	Datetime	time.Time `json:"datetime" binding:"required"`
+	Datetime	time.Time `json:"datetime"	binding:"required"`
 }
 
 // Fungsi untuk menyimpan event
