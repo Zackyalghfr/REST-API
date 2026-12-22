@@ -39,7 +39,7 @@ func AuthRequired(context *gin.Context) {
 		return
 	}
 
-	// 4. titipkan ke context, lanjut ke handler
+	// tempat menampung userid dan value nya untuk nanti diambil oleh handler
 	context.Set("userId", uint(sub))
 	context.Next()
 }
