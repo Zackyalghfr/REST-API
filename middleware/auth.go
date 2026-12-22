@@ -10,15 +10,15 @@ import (
 )
 
 func AuthRequired(context *gin.Context) {
-	// 1. ambil header "Authorization: Bearer token"
+	// mengambil barier token
 	authHeader := context.GetHeader("Authorization")
-	if !strings.HasPrefix(authHeader, "Bearer ") {
+	if !strings.HasPrefix(authHeader, "Bearer") {
 		context.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "Token tidak ditemukan"})
 		return
 	}
-	tokenString := strings.TrimPrefix(authHeader, "Bearer ")
+	tokenString := strings.TrimPrefix(authHeader, "Bearer")
 
-	// 2. verifikasi token (tanda tangan, algoritma, masa berlaku)
+	// verifikasi token header, payload, signature
 	token, err := jwt.Parse(tokenString, func(t *jwt.Token) (interface{}, error) {
 		return []byte(os.Getenv("JWT_SECRET")), nil
 	}, jwt.WithValidMethods([]string{"HS256"}))
@@ -27,7 +27,7 @@ func AuthRequired(context *gin.Context) {
 		return
 	}
 
-	// 3. ambil user id dari klaim 
+	// ambil userid dari claim token jwt 
 	claims, ok := token.Claims.(jwt.MapClaims)
 	if !ok {
 		context.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "Token tidak valid"})
