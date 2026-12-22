@@ -10,15 +10,15 @@ import (
 )
 
 func AuthRequired(context *gin.Context) {
-	// mengambil barier token
-	authHeader := context.GetHeader("Authorization")
-	if !strings.HasPrefix(authHeader, "Bearer") {
+	// ambil header bearer token
+	parts := strings.Fields(context.GetHeader("Authorization"))
+	if len(parts) != 2 || !strings.EqualFold(parts[0], "Bearer") {
 		context.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "Token tidak ditemukan"})
 		return
 	}
-	tokenString := strings.TrimPrefix(authHeader, "Bearer")
+	tokenString := strings.Trim(parts[1], "\"") 
 
-	// verifikasi token header, payload, signature
+	// verif token header, payload, signature
 	token, err := jwt.Parse(tokenString, func(t *jwt.Token) (interface{}, error) {
 		return []byte(os.Getenv("JWT_SECRET")), nil
 	}, jwt.WithValidMethods([]string{"HS256"}))
@@ -27,19 +27,19 @@ func AuthRequired(context *gin.Context) {
 		return
 	}
 
-	// ambil userid dari claim token jwt 
+	// 3. ambil user id dari klaim "sub"
 	claims, ok := token.Claims.(jwt.MapClaims)
 	if !ok {
 		context.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "Token tidak valid"})
 		return
 	}
-	sub, ok := claims["sub"].(float64)
+	sub, ok := claims["sub"].(float64) 
 	if !ok {
 		context.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "Token tidak valid"})
 		return
 	}
 
-	// tempat menampung userid dan value nya untuk nanti diambil oleh handler
+	// titip key dan value lalu lanjut ke handler
 	context.Set("userId", uint(sub))
 	context.Next()
 }
