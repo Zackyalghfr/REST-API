@@ -81,6 +81,13 @@ func UpdateEvent(context *gin.Context) {
 		return
 	}
 
+	userId := context.MustGet("userId").(uint)
+	if event.UserId != userId {
+		context.JSON(http.StatusForbidden, gin.H{
+			"error": "Anda tidak memiliki akses merubah event tersebut",
+		})
+	}
+
 	// timpa dengan data baru dari body
 	var input models.Event
 	err = context.ShouldBindJSON(&input)
@@ -122,6 +129,13 @@ func DeleteEvent(context *gin.Context) {
 			"error": "Event tidak ditemukan!",
 		})
 		return
+	}
+
+	userId := context.MustGet("userId").(uint)
+	if event.UserId != userId{
+		context.JSON(http.StatusForbidden, gin.H{
+			"error": "anda tidak memiliki akses menghapus event tersebut",
+		})
 	}
 
 	err = event.Delete()
