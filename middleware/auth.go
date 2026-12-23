@@ -27,7 +27,6 @@ func AuthRequired(context *gin.Context) {
 		return
 	}
 
-	// 3. ambil user id dari klaim "sub"
 	claims, ok := token.Claims.(jwt.MapClaims)
 	if !ok {
 		context.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "Token tidak valid"})

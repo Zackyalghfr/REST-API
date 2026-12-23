@@ -32,8 +32,7 @@ func CreateEvents(context *gin.Context) {
 		return
 	}
 
-	// dummy
-	event.UserId = 1
+	event.UserId = context.MustGet("userId").(uint)
 
 	// save inputan
 	err = event.Save()

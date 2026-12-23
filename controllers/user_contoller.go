@@ -103,7 +103,7 @@ func LoginUser(context *gin.Context) {
 	// membuat token
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
 	"sub" : user.ID,
-	"exp" : time.Now().Add(time.Hour * 24 * 7).Unix(),
+	"exp" : time.Now().Add(time.Hour * 24 * 1).Unix(),
 	 })
 
 	tokenString, err := token.SignedString([]byte(os.Getenv("JWT_SECRET")))
