@@ -86,6 +86,7 @@ func UpdateEvent(context *gin.Context) {
 		context.JSON(http.StatusForbidden, gin.H{
 			"error": "Anda tidak memiliki akses merubah event tersebut",
 		})
+		return
 	}
 
 	// timpa dengan data baru dari body
@@ -136,6 +137,7 @@ func DeleteEvent(context *gin.Context) {
 		context.JSON(http.StatusForbidden, gin.H{
 			"error": "anda tidak memiliki akses menghapus event tersebut",
 		})
+		return
 	}
 
 	err = event.Delete()
