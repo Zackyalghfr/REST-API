@@ -38,12 +38,12 @@ func RegisterToEvent(userId, eventId uint) error {
 		return err
 	}
 
-	// 2. event belum lewat
+	// event belum terlewat
 	if event.Datetime.Before(time.Now()) {
 		return ErrEventPassed
 	}
 
-	// 3. user belum terdaftar
+	// user belum terdaftar
 	var count int64
 	err = config.DB.Model(&Registration{}).
 		Where("user_id = ? AND event_id = ?", userId, eventId).
@@ -55,7 +55,7 @@ func RegisterToEvent(userId, eventId uint) error {
 		return ErrAlreadyRegistered
 	}
 
-	// 4. kuota belum penuh
+	// kuota belum penuh
 	err = config.DB.Model(&Registration{}).
 		Where("event_id = ?", eventId).
 		Count(&count).Error
@@ -66,7 +66,7 @@ func RegisterToEvent(userId, eventId uint) error {
 		return ErrEventFull
 	}
 
-	// 5. simpan
+	// simpan
 	registration := Registration{UserId: userId, EventId: eventId}
 	return config.DB.Create(&registration).Error
 }
