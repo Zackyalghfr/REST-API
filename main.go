@@ -13,7 +13,7 @@ import (
 func main() {
 	config.ConnectDB()
 
-	err := config.DB.AutoMigrate(&models.Event{}, &models.User{})
+	err := config.DB.AutoMigrate(&models.User{}, &models.Event{}, &models.Registration{})
 	if err != nil {
 		log.Fatalf("failed to migrate: %v", err)
 	}
@@ -22,7 +22,7 @@ func main() {
 
 	api := server.Group("/api")
 	{
-		// auth 
+		// auth
 		api.POST("/auth/register", controllers.RegisterUser)
 		api.POST("/auth/login", controllers.LoginUser)
 
