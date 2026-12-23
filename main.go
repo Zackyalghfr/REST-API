@@ -30,6 +30,10 @@ func main() {
 		api.GET("/events", controllers.GetEvents)
 		api.GET("/events/:id", controllers.GetEventsById)
 
+		// registrations
+		protected.POST("/events/:id/register", controllers.RegisterEvent)
+		protected.DELETE("/events/:id/register", controllers.CancelEventRegistration)
+
 		// wajib login dan menggunakan token
 		protected := api.Group("")
 		protected.Use(middleware.AuthRequired)
